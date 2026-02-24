@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .beat {
+            margin: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background: white;
+            border-radius: 5px;
+        }
+        .audio-player {
+            margin-top: 10px;
+        }
+        .cart {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Beat Shop!</h1>
+    <div id="beat-container"></div>
+    <div class="cart">
+        <h2>Shopping Cart</h2>
+        <ul id="cart-items"></ul>
+        <p>Total: $<span id="total-price">0.00</span></p>
+    </div>
+    <script>
+        const beats = [
+            { id: 1, title: 'Chill Beat', price: 9.99, src: 'audio/chill-beat.mp3' },
+            { id: 2, title: 'Hip Hop Beat', price: 14.99, src: 'audio/hip-hop-beat.mp3' },
+            { id: 3, title: 'Jazz Beat', price: 12.49, src: 'audio/jazz-beat.mp3' }
+        ];
+
+        const beatContainer = document.getElementById('beat-container');
+        const cartItems = document.getElementById('cart-items');
+        const totalPrice = document.getElementById('total-price');
+        let cart = [];
+        let total = 0;
+
+        beats.forEach(beat => {
+            const beatDiv = document.createElement('div');
+            beatDiv.classList.add('beat');
+            beatDiv.innerHTML = `<h3>${beat.title}</h3><p>Price: $${beat.price.toFixed(2)}</p>`;
+
+            const audioPlayer = `<audio class='audio-player' controls><source src='${beat.src}' type='audio/mpeg'></audio>`;
+            beatDiv.innerHTML += audioPlayer;
+
+            const addButton = document.createElement('button');
+            addButton.textContent = 'Add to Cart';
+            addButton.onclick = () => addToCart(beat);
+            beatDiv.appendChild(addButton);
+
+            beatContainer.appendChild(beatDiv);
+        });
+
+        function addToCart(beat) {
+            cart.push(beat);
+            total += beat.price;
+            updateCart();
+        }
+
+        function updateCart() {
+            cartItems.innerHTML = '';
+            cart.forEach(beat => {
+                const li = document.createElement('li');
+                li.textContent = `${beat.title} - $${beat.price.toFixed(2)}`;
+                cartItems.appendChild(li);
+            });
+            totalPrice.textContent = total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
